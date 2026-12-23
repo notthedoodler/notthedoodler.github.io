@@ -155,3 +155,51 @@ blockquote em{display:inline-block;margin-top:.2rem;color:var(--rust);font-size:
 .experiment-invitation{display:grid;grid-template-columns:1fr 2.6fr;gap:1.7rem;padding:1.3rem 1.5rem;margin:.4rem 0 2rem;background:var(--pale);border-left:3px solid var(--rust)}
 .experiment-invitation .eyebrow{margin:.4rem 0}.experiment-invitation h3{font-size:25px}.experiment-invitation p{margin:.5rem 0;font-size:15px}.experiment-invitation a{font-size:14px;font-weight:bold}
 @media(max-width:600px){.experiment-invitation{grid-template-columns:1fr;gap:.4rem;padding:1rem}.experiment-invitation .eyebrow{margin:0}}
+
+/* Dark mode preserves the paper-and-ink editorial hierarchy, rather than inverting images. */
+:root {
+  --button-hover-ink:#fff;
+  --portrait-frame:var(--pale);
+  --theme-control:var(--rust);
+  color-scheme:light;
+  background-color:var(--paper);
+}
+@media (prefers-color-scheme:dark) {
+  :root:not([data-theme]) {
+    --paper:#16272e; --ink:#f4efe5; --subtle:#b4c2c5; --rust:#eeaa81;
+    --rule:#52676c; --pale:#21363e; --button-hover-ink:#16272e;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper:#16272e; --ink:#f4efe5; --subtle:#b4c2c5; --rust:#eeaa81;
+  --rule:#52676c; --pale:#21363e; --button-hover-ink:#16272e;
+  color-scheme:dark;
+}
+:root[data-theme="light"] { color-scheme:light; }
+.button:hover { color:var(--button-hover-ink); }
+.portrait img { background:var(--portrait-frame); }
+.theme-toggle[hidden] { display:none; }
+.theme-toggle {
+  display:inline-flex;align-items:center;gap:.35rem;
+  background:transparent;border:1px solid var(--rule);border-radius:0;
+  padding:.32rem .58rem;color:var(--ink);font:700 12px/1.65 var(--mono);
+  white-space:nowrap;cursor:pointer;
+}
+.theme-toggle span { color:var(--theme-control);font-size:15px;line-height:1; }
+.theme-toggle[aria-pressed="true"] { border-color:var(--rust); }
+.theme-toggle:hover { border-color:var(--rust);color:var(--rust); }
+.theme-toggle:focus-visible { outline:3px solid var(--rust);outline-offset:4px; }
+@media (max-width:600px) {
+  .masthead { padding-block:.65rem; }
+  .masthead nav { column-gap:.75rem;row-gap:.45rem; }
+  .theme-toggle { padding:.2rem .4rem;font-size:11px; }
+}
+@media print {
+  :root,:root[data-theme="dark"],:root[data-theme="light"],:root:not([data-theme]) {
+    --paper:#fff;--ink:#000;--subtle:#333;--rule:#aaa;--pale:#f5f5f5;--rust:#333;
+    --button-hover-ink:#fff;color-scheme:light;
+  }
+  .theme-toggle { display:none!important; }
+  html,body { background:#fff; color:#000; }
+}

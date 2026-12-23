@@ -21,3 +21,8 @@
 .lab-explanation h2{font-size:32px}
 .lab-explanation .quiet{font-size:14px;color:var(--subtle)}
 @media(max-width:600px){.experiment-page{padding:2rem 0}.lab{padding:.8rem}.lab-controls{gap:.5rem}.lab-controls>div{width:72%}.lab-controls label{font-size:14px}.lab-result strong{font-size:34px}.lab-result .metadata{font-size:10px}}
+
+/* The actual intensity colour scale is unchanged; only the surrounding plot chrome follows the theme. */
+.lab { background:var(--pale); }
+.plot svg { background:var(--paper); }
+.plot-axis { fill:var(--ink);color:var(--ink); }

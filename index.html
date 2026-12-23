@@ -6,6 +6,24 @@
   <meta name="description" content="Vishal Singh, physics researcher working in Python, scientific data analysis, machine learning and quantitative modelling.">
   <title>Vishal Singh | Physics, data &amp; computation</title>
   <link rel="icon" href="images/favicon.png">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    /* Choose the canvas colour immediately, before requesting any CSS or JS. */
+    (function () {
+      var choice = null;
+      try { choice = localStorage.getItem('vishal-site-theme'); } catch (_) {}
+      if (choice !== 'dark' && choice !== 'light')
+        choice = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = choice;
+    })();
+  </script>
+  <style>
+    html { background:#f7f4ed; color:#192830; color-scheme:light }
+    @media (prefers-color-scheme:dark) { html:not([data-theme]) { background:#16272e; color:#f4efe5; color-scheme:dark } }
+    html[data-theme="dark"] { background:#16272e; color:#f4efe5; color-scheme:dark }
+    @media print { html,html[data-theme="dark"] { background:#fff; color:#000; color-scheme:light } }
+  </style>
+  <script src="assets/js/theme.js" defer></script>
   <link rel="stylesheet" href="assets/css/portfolio.css">
 </head>
 <body>
@@ -14,7 +32,7 @@
   <a class="sig" href="#" aria-label="Vishal Singh, home">VS<span>.</span></a>
   <nav aria-label="Main navigation">
     <a href="#projects">Work</a><a href="#resume">Experience</a><a href="notes.html">Notes</a><a href="#contact">Contact</a>
-  </nav>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" hidden><span aria-hidden="true">◐</span> Dark mode</button></nav>
 </header>
 <main id="main" class="wrap">
   <section class="intro" id="about" aria-labelledby="name">

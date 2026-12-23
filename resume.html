@@ -1,7 +1,25 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CV | Vishal Singh</title><link rel="icon" href="images/favicon.png"><link rel="stylesheet" href="assets/css/portfolio.css"></head>
-<body><a class="skip-link" href="#main">Skip to content</a><header class="masthead wrap"><a class="sig" href="index.html">VS<span>.</span></a><nav aria-label="Main navigation"><a href="index.html#projects">Work</a><a href="index.html#resume">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a></nav></header>
+<title>CV | Vishal Singh</title><link rel="icon" href="images/favicon.png"><meta name="color-scheme" content="light dark">
+  <script>
+    /* Choose the canvas colour immediately, before requesting any CSS or JS. */
+    (function () {
+      var choice = null;
+      try { choice = localStorage.getItem('vishal-site-theme'); } catch (_) {}
+      if (choice !== 'dark' && choice !== 'light')
+        choice = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.dataset.theme = choice;
+    })();
+  </script>
+  <style>
+    html { background:#f7f4ed; color:#192830; color-scheme:light }
+    @media (prefers-color-scheme:dark) { html:not([data-theme]) { background:#16272e; color:#f4efe5; color-scheme:dark } }
+    html[data-theme="dark"] { background:#16272e; color:#f4efe5; color-scheme:dark }
+    @media print { html,html[data-theme="dark"] { background:#fff; color:#000; color-scheme:light } }
+  </style>
+  <script src="assets/js/theme.js" defer></script>
+  <link rel="stylesheet" href="assets/css/portfolio.css"></head>
+<body><a class="skip-link" href="#main">Skip to content</a><header class="masthead wrap"><a class="sig" href="index.html">VS<span>.</span></a><nav aria-label="Main navigation"><a href="index.html#projects">Work</a><a href="index.html#resume">Experience</a><a href="notes.html">Notes</a><a href="index.html#contact">Contact</a><button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false" hidden><span aria-hidden="true">◐</span> Dark mode</button></nav></header>
 <main id="main" class="wrap cv-page">
 <p class="no-print"><a href="index.html#resume">← Back to portfolio</a></p>
 <h1>Vishal Singh<span class="period">.</span></h1>
