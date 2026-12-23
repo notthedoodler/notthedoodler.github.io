@@ -83,6 +83,7 @@ blockquote em{display:inline-block;margin-top:.2rem;color:var(--rust);font-size:
 .contact-list{padding:0;margin:0;list-style:none}
 .contact-list li{border-top:1px solid var(--rule)}
 .contact-list a{display:flex;justify-content:space-between;gap:1.5rem;padding:.7rem;font-family:var(--mono);font-size:14px;}
+.contact-address { min-width:0; overflow-wrap:anywhere; }
 .site-footer{border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:1rem;padding:1.1rem 0 1.7rem;align-items:baseline;color:var(--subtle);font-size:12px}
 .notes{max-width:810px;padding:4rem 0}
 .notes h1{font-size:clamp(54px,7.5vw,92px);letter-spacing:-.06em;line-height:.94;margin:0 0 1.5rem}
