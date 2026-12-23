@@ -204,3 +204,42 @@ blockquote em{display:inline-block;margin-top:.2rem;color:var(--rust);font-size:
   .theme-toggle { display:none!important; }
   html,body { background:#fff; color:#000; }
 }
+
+/* Private research lab preview */
+.research-lab{margin:.5rem 0 2rem;padding:1.3rem 1.5rem 1rem;border-left:3px solid var(--rust);background:var(--pale)}.lab-intro{display:grid;grid-template-columns:1fr 2.6fr;gap:1.7rem}.lab-intro h3{font-size:29px}.lab-intro p{font-size:15px;margin:.5rem 0}.lab-list{list-style:none;margin:1.1rem 0 0;padding:0}.lab-list li{display:grid;grid-template-columns:2.5ch minmax(0,1fr) minmax(8ch,18ch);gap:1rem;border-top:1px solid var(--rule);padding:1.15rem 0;align-items:baseline}.lab-list h4{font:normal 22px/1.25 var(--serif);margin:0}.lab-list p{margin:.4rem 0;font-size:15px;color:var(--subtle)}.lab-list a{font-size:14px;font-weight:bold}.lab-number,.lab-method{font:12px/1.4 var(--mono);color:var(--rust)}.lab-method{color:var(--subtle);text-align:right}.lab-note{border-top:1px solid var(--rule);padding-top:1rem;font-size:13px;color:var(--subtle);margin:.5rem 0}.lab-intro .eyebrow{margin:.4rem 0}@media(max-width:600px){.research-lab{padding:1rem}.lab-intro{grid-template-columns:1fr;gap:.4rem}.lab-list li{grid-template-columns:2.5ch minmax(0,1fr);gap:.6rem}.lab-method{grid-column:2;text-align:left}}
+
+/* Faint scientific illustration in the hero; no motion elsewhere. */
+.intro {position:relative;isolation:isolate}
+.intro-copy,.portrait { position:relative;z-index:1 }
+.flare-field { position:absolute;z-index:0;pointer-events:none;right:12%;top:0;width:min(70%,820px);height:95%;overflow:hidden;opacity:.8;mask-image:linear-gradient(to right,transparent 0%,#000 38%,#000 79%,transparent 100%); }
+.flare-line,.flare-pulse,.flare-surface { fill:none;stroke:var(--rust);vector-effect:non-scaling-stroke;stroke-linecap:round; }
+.flare-line{stroke-opacity:.23;stroke-width:1}
+.flare-surface{stroke-opacity:.21;stroke-width:1;stroke-dasharray:2 5}
+.flare-pulse{stroke-opacity:.72;stroke-width:1.8;stroke-dasharray:8 92;stroke-dashoffset:111;animation:trace-pulse var(--duration) linear var(--delay) infinite}
+@keyframes trace-pulse { from{stroke-dashoffset:111} to{stroke-dashoffset:11} }
+.flare-field.is-paused .flare-pulse,.flare-field.offscreen .flare-pulse,.flare-field.offscreen-tab .flare-pulse{animation-play-state:paused}
+.flare-annotation{position:absolute;bottom:.55rem;right:0;display:flex;align-items:center;gap:.6rem;z-index:2;color:var(--subtle);font:10px/1.35 var(--mono);text-align:right}
+.flare-annotation button{border:none;background:none;padding:.25rem .15rem;color:var(--subtle);font:inherit;text-decoration:underline;cursor:pointer}
+.flare-annotation button:disabled{cursor:default;text-decoration:none}
+.flare-annotation button:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
+@media(max-width:800px){.flare-field{right:0;width:95%;top:0;opacity:.48}.flare-annotation{font-size:9px;gap:.3rem}}
+@media(max-width:600px){.flare-field{width:100%;top:0;height:70%;right:-5%;opacity:.33}.intro{overflow:hidden;padding-bottom:3.35rem}.flare-annotation{left:0;right:auto;bottom:.45rem;text-align:left}}
+@media(prefers-reduced-motion:reduce){.flare-pulse{animation:none;opacity:0}}
+@media print{.flare-field,.flare-annotation{display:none}}
+/* Sparse, transparent line art: the ribbons, not the arcade, are the subject. */
+:root{--arcade-warm:#a3472b;--arcade-hot:#cf632d;--arcade-field:#9a6e5a}
+:root[data-theme="dark"]{--arcade-warm:#e8a178;--arcade-hot:#ffdbad;--arcade-field:#c38e73}
+.flare-field.ribbon-arcade{right:23.5%;top:0;width:47%;height:70%;opacity:1;mask-image:none;overflow:visible}
+.arcade-limb,.arcade-pil,.arcade-loop,.ribbon-trace,.ribbon-core-segment,.riblet-trace{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.arcade-limb{stroke:var(--arcade-field);stroke-width:1;stroke-opacity:.47}
+.arcade-pil{stroke:var(--arcade-field);stroke-width:.9;stroke-opacity:.19;stroke-dasharray:2 5}
+.arcade-loop{stroke:var(--arcade-field);stroke-width:1.1;stroke-opacity:.43}
+.ribbon-trace{stroke:var(--arcade-warm);stroke-width:2.4;stroke-opacity:.65}
+.ribbon-core-segment{stroke:var(--arcade-hot);stroke-width:2.5}
+.riblet-trace{stroke:var(--arcade-hot)}
+@media(max-width:800px){.flare-field.ribbon-arcade{right:24%;height:60%;width:46%;opacity:.70}}
+@media(max-width:600px){.flare-field.ribbon-arcade{right:-8%;width:66%;height:43%;top:0;opacity:.40}}
+
+.arcade-pulse{fill:none;stroke:var(--arcade-hot);stroke-width:2.3;stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-dasharray:11 89}
+
+.arcade-limb-rim{fill:none;stroke:var(--arcade-field);stroke-width:9;stroke-opacity:.075;stroke-linecap:round;vector-effect:non-scaling-stroke}

@@ -24,6 +24,7 @@
     @media print { html,html[data-theme="dark"] { background:#fff; color:#000; color-scheme:light } }
   </style>
   <script src="assets/js/theme.js" defer></script>
+  <script src="assets/js/ribbon-arcade.js" defer></script>
   <link rel="stylesheet" href="assets/css/portfolio.css">
 </head>
 <body>
@@ -36,8 +37,14 @@
 </header>
 <main id="main" class="wrap">
   <section class="intro" id="about" aria-labelledby="name">
+    <svg class="flare-field ribbon-arcade" id="flare-field" viewBox="0 0 560 540" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <path class="arcade-limb-rim" data-rim/>
+      <path class="arcade-limb" data-limb/>
+      <path class="arcade-pil" data-pil/>
+      <g data-loops></g><g data-ribbons></g><g data-riblets></g>
+    </svg>
     <div class="intro-copy">
-      <p class="eyebrow"><span class="asterisk" aria-hidden="true">✳</span> NORTHUMBRIA UNIVERSITY &nbsp;/&nbsp; NEWCASTLE UPON TYNE</p>
+      <p class="eyebrow"><span class="asterisk" aria-hidden="true">✳</span> NEWCASTLE UPON TYNE &nbsp;/&nbsp; UK</p>
       <h1 id="name">Vishal<br>Singh<span class="period">.</span></h1>
       <p class="role">Physics researcher &amp; Python programmer</p>
       <p class="lead">I study how the Sun works using observational data, statistical analysis and computation. I’m interested in applying the same quantitative skills to challenging technical problems beyond academia.</p>
@@ -47,6 +54,7 @@
       <figure><img src="images/pic01.jpg" alt="Vishal Singh speaking into a microphone" width="712" height="542"><figcaption>Also known online as <a href="https://github.com/notthedoodler">notthedoodler.</a></figcaption></figure>
       <blockquote>A physicist in the making, perpetually curious about things I don't understand.<br><em>And there are a lot of things I don't understand.</em></blockquote>
     </aside>
+    <div class="flare-annotation"><span title="Oblique schematic projection of two extended flare ribbons on opposite sides of the dotted polarity inversion line (PIL), the coronal arcade connecting their footpoints, and evolving fine-scale bright structures. The ribbons separate as successive footpoints brighten; transient riblet-like features appear abruptly and retract. Highlights along arcade loops are schematic energy transport. Prescribed morphology, not a physical simulation or observed data.">FLARE RIBBON ARCADE · SCHEMATIC</span><button type="button" id="flare-motion" aria-pressed="false" hidden>Pause field animation</button></div>
   </section>
   <section class="section" id="projects" aria-labelledby="work-heading">
     <div class="section-heading"><p class="eyebrow">01 / RESEARCH &amp; PROJECTS</p><h2 id="work-heading">Questions I've worked on.</h2></div>
@@ -54,17 +62,13 @@
       <div class="project-copy">
         <p class="metadata">NORTHUMBRIA UNIVERSITY · OCT 2021–PRESENT</p>
         <h3>What happens in solar flare ribbons?</h3>
-        <p>My PhD examines small structures in solar flare ribbons. I identified and tracked 232 features in high-cadence Hα observations, measured their apparent kinematics, assessed uncertainty and combined multi-wavelength data from ground- and space-based instruments. My revised thesis also investigates ultraviolet spectroscopy from a second flare with IRIS.</p>
+        <p>My PhD examines small structures in solar flare ribbons. I identified and tracked 232 features in high-cadence Hα observations, measured their apparent kinematics, assessed uncertainty and combined multi-wavelength data from ground- and space-based instruments. I also investigate ultraviolet spectroscopy from a second flare using IRIS.</p>
         <p class="method"><strong>Methods</strong> Feature tracking, time-series analysis, statistical tests, uncertainty assessment, scientific visualisation.</p>
-        <p class="quiet">Revised thesis resubmitted November 2026; examination pending.</p>
+        <p class="quiet">Thesis submitted; examination pending.</p>
         <div class="text-links"><a href="https://doi.org/10.3847/1538-4357/ae851f">2026 paper ↗</a><a href="https://indico.ict.inaf.it/event/2553/contributions/19622/">ESPM-17 contribution ↗</a></div>
       </div>
       <figure class="research-image"><img src="images/flare-ribbon-poster.png" alt="Two early solar flare observations: an unmarked grayscale view of the solar limb and a corresponding view showing traced fine-scale ribbon structures." width="451" height="211"><figcaption>Early feature-tracking visual from my NAM 2022 poster. <a href="docs/nam_poster.pdf">View poster (archival PDF) ↗</a></figcaption></figure>
     </article>
-    <aside class="experiment-invitation" id="experiment">
-      <p class="eyebrow">TRY IT / DRAFT INTERACTIVE</p>
-      <div><h3>Where is the edge?</h3><p>A small synthetic-data experiment: adjust an intensity threshold and see how a feature appears to grow or shrink while its centre remains still. A proposed coding demonstration, not thesis analysis.</p><a href="experiments/intensity-threshold.html">Open the experiment →</a></div>
-    </aside>
     <article class="project">
       <p class="metadata">ORBYTS · NORTHUMBRIA UNIVERSITY · 2021–23</p>
       <div><h3>Can we predict geomagnetic storms?</h3><p>Led a school research project applying random forests to solar wind and ground-based geomagnetic measurements, investigating which physical variables are most useful for storm prediction. Mentored students as they developed their research and communicated findings.</p><p class="method"><strong>Methods</strong> Random forests, multi-source data, model evaluation, research supervision.</p><a href="https://www.orbyts.org/predicting-storm-times">Read about the project ↗</a></div>
@@ -96,7 +100,7 @@
       <div>
         <h3 class="subhead">Education &amp; roles</h3>
         <dl class="timeline">
-          <div><dt>PhD, Solar Physics</dt><dd>Northumbria University</dd><dd class="metadata">OCT 2021–PRESENT · THESIS RESUBMITTED NOV 2026</dd></div>
+          <div><dt>PhD, Solar Physics</dt><dd>Northumbria University</dd><dd class="metadata">OCT 2021–PRESENT · THESIS SUBMITTED</dd></div>
           <div><dt>Teaching Assistant</dt><dd>Northumbria University</dd><dd class="metadata">JAN 2023–JUN 2024</dd><dd>Delivered mathematics and statistics seminars and supported Python and MATLAB coding, numerical simulations and statistical coursework.</dd></div>
           <div><dt>ORBYTS Research Project Leader</dt><dd>Northumbria University</dd><dd class="metadata">2021–23</dd><dd>Mentored high-school students in research with real solar and geomagnetic datasets.</dd></div>
           <div><dt>Integrated BS–MS, Physics</dt><dd>Indian Institute of Science Education and Research (IISER), Kolkata</dd><dd class="metadata">AUG 2016–JUL 2021 · COMPLETED</dd></div>
