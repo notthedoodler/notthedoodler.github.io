@@ -167,14 +167,14 @@ blockquote em{display:inline-block;margin-top:.2rem;color:var(--rust);font-size:
 }
 @media (prefers-color-scheme:dark) {
   :root:not([data-theme]) {
-    --paper:#16272e; --ink:#f4efe5; --subtle:#b4c2c5; --rust:#eeaa81;
-    --rule:#52676c; --pale:#21363e; --button-hover-ink:#16272e;
+    --paper:#1d1e20; --ink:#e7e5e0; --subtle:#b4b5b6; --rust:#d39a75;
+    --rule:#686b6d; --pale:#292b2d; --button-hover-ink:#1d1e20;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"] {
-  --paper:#16272e; --ink:#f4efe5; --subtle:#b4c2c5; --rust:#eeaa81;
-  --rule:#52676c; --pale:#21363e; --button-hover-ink:#16272e;
+  --paper:#1d1e20; --ink:#e7e5e0; --subtle:#b4b5b6; --rust:#d39a75;
+  --rule:#686b6d; --pale:#292b2d; --button-hover-ink:#1d1e20;
   color-scheme:dark;
 }
 :root[data-theme="light"] { color-scheme:light; }
